@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vremenska slika Hrvatske</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Vizualizacija podataka</p>
+      <h1>Vremenska slika Hrvatske</h1>
+      <p class="lead">Interaktivni pregled temperature, oborina, vlage, vjetra i radarskog sloja za hrvatske gradove i zupanije.</p>
+    </div>
+    <div class="source-note">
+      <span>Podaci: Open-Meteo, GeoJSON zupanija RH</span>
+      <span id="dataStatus">Ucitavanje podataka...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Kontrole karte">
+      <div class="control-group">
+        <label for="metricSelect">Sloj zupanija</label>
+        <select id="metricSelect">
+          <option value="temperature">Temperatura</option>
+          <option value="precipitation">Oborine</option>
+          <option value="humidity">Vlaga</option>
+          <option value="cloudCover">Naoblaka</option>
+          <option value="wind">Vjetar</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="citySelect">Odabrani grad</label>
+        <select id="citySelect"></select>
+      </div>
+      <div class="control-group compact">
+        <label for="radarToggle">Radar</label>
+        <button id="radarToggle" type="button" aria-pressed="false">Iskljucen</button>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <div class="map-panel">
+        <div id="weatherMap" aria-label="Karta Hrvatske s vremenskim podacima"></div>
+        <div class="map-legend" id="mapLegend"></div>
+        <div class="radar-control" hidden>
+          <select id="radarDateSelect" aria-label="Datum radarskog prikaza"></select>
+          <div class="time-select" aria-label="Vrijeme radarskog prikaza">
+            <select id="radarHourSelect" aria-label="Sat radarskog prikaza"></select>
+            <span>:</span>
+            <select id="radarMinuteSelect" aria-label="Minute radarskog prikaza"></select>
+          </div>
+          <button id="radarPrev" type="button" aria-label="Prethodni radarski okvir">&lt;</button>
+          <span id="radarTime">Radar nije ucitan</span>
+          <button id="radarNext" type="button" aria-label="Sljedeci radarski okvir">&gt;</button>
+          <button id="radarPlayPause" type="button" aria-pressed="false">Start</button>
+        </div>
+      </div>
+
+      <aside class="detail-panel">
+        <div class="selected-card">
+          <p class="eyebrow">Odabrani grad</p>
+          <h2 id="selectedCityName">-</h2>
+          <dl class="weather-facts">
+            <div><dt>Temperatura</dt><dd id="factTemperature">-</dd></div>
+            <div><dt>Zupanija</dt><dd id="factCounty">-</dd></div>
+            <div><dt>Vlaga</dt><dd id="factHumidity">-</dd></div>
+            <div><dt>Oborine</dt><dd id="factPrecipitation">-</dd></div>
+            <div><dt>Naoblaka</dt><dd id="factCloudCover">-</dd></div>
+            <div><dt>Vjetar</dt><dd id="factWind">-</dd></div>
+          </dl>
+        </div>
+        <div class="chart-block">
+          <h3>Temperatura kroz vrijeme</h3>
+          <svg id="lineChart" role="img" aria-label="Linijski graf temperature"></svg>
+        </div>
+        <div class="chart-block">
+          <h3>Struktura vremenskih stanja</h3>
+          <svg id="donutChart" role="img" aria-label="Donut graf vremenskih stanja"></svg>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dataService.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/lineChart.js"></script>
+  <script src="js/donutChart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
